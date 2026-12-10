@@ -1,13 +1,17 @@
-opentelemetry.api
-opentelemetry.sdk>=1.27.0
-opentelemetry.exporter.otlp.proto.grpc
-opentelemetry.exporter.otlp.proto.http
-opentelemetry.instrumentation.logging
-pyrfc3339
+# Every direct dependency is pinned: the image is rebuilt on each run, so an
+# unpinned package picks up new releases without any change here.
+# opentelemetry: sdk 1.46 removed LoggingHandler from opentelemetry.sdk._logs,
+# which src/otel/__init__.py imports. Bump the five together.
+opentelemetry.api==1.45.3
+opentelemetry.sdk==1.45.3
+opentelemetry.exporter.otlp.proto.grpc==1.45.3
+opentelemetry.exporter.otlp.proto.http==1.45.3
+opentelemetry.instrumentation.logging==0.66b3
+pyrfc3339==2.1.0
 # Pinned: ghapi 2.0.0 made the client async (calls return coroutines),
 # breaking json.dumps() in the exporter. fastcore is ghapi's transitive dep,
 # pinned to the last-known-good pair. See RDP-22773.
 ghapi==1.1.0
 fastcore==1.14.3
-requests
-python-dateutil
+requests==2.34.2
+python-dateutil==3.0.0
